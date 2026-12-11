@@ -33,7 +33,7 @@ type DataTableProps<T> = {
   /** Rows per page. */
   pageSize: number
   onPageChange: (page: number) => void
-  onPageSizeChange: (pageSize: number) => void
+  onPageSizeChange?: (pageSize: number) => void
   /** Resolve a stable row key. Defaults to `row.id` when present. */
   getRowId?: (row: T, index: number) => string
   /** Empty-state message. */

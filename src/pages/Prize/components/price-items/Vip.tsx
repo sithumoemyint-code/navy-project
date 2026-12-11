@@ -1,10 +1,20 @@
- 
+import { prizeItemUtils } from "@/pages/Prize/hooks/prizeItemUtils"
+import { DataTable } from "@/reusable"
 
 const Vip = () => {
+  const { records, columns, page, pageSize, setPage } = prizeItemUtils()
   return (
-    <div>
-      vip
-    </div>
+    <>
+      <DataTable
+        records={records}
+        columns={columns}
+        page={page}
+        pageSize={pageSize}
+        onPageChange={setPage} 
+        emptyMessage="No records yet. Submit the form to add one."
+        showRowsPerPage={false}
+      />
+    </>
   )
 }
 
