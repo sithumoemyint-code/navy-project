@@ -131,64 +131,7 @@ export function DataTable<T>({
         </Table>
       </div>
 
-      {showFooter ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {showRowsPerPage ? (
-            <div className="flex items-center gap-2">
-              <Typography className="inline text-sm text-muted-foreground">
-                Rows per page
-              </Typography>
-              <select
-                className="h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground outline-none"
-                value={pageSize}
-                onChange={(event) => onPageSizeChange(Number(event.target.value))}
-                aria-label="Rows per page"
-              >
-                {[5, 10, 20].map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-              <Typography className="inline text-sm text-muted-foreground">
-                {records.length === 0
-                  ? '0 items'
-                  : `${start + 1}-${Math.min(start + pageSize, records.length)} of ${records.length}`}
-              </Typography>
-            </div>
-          ) : (
-            <div />
-          )}
-
-          {showPagination ? (
-            <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-8 w-auto"
-                disabled={currentPage <= 1}
-                onClick={() => onPageChange(currentPage - 1)}
-              >
-                Previous
-              </Button>
-              <Typography className="inline text-sm text-muted-foreground">
-                Page {currentPage} / {totalPages}
-              </Typography>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-8 w-auto"
-                disabled={currentPage >= totalPages}
-                onClick={() => onPageChange(currentPage + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
+      
     </div>
   )
 }
