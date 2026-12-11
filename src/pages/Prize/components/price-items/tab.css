@@ -1,0 +1,14 @@
+/* Hover: text color only */
+.brand-tabs [data-slot="tabs-trigger"]:hover {
+  color: #1851CD;
+}
+
+/* Active: text color only */
+.brand-tabs [data-slot="tabs-trigger"][data-active] {
+  color: #1851CD;
+}
+
+/* Keep bottom indicator unchanged */
+.brand-tabs [data-slot="tabs-trigger"][data-active]::after {
+  background-color: currentColor;
+}

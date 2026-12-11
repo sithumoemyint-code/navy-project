@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { PageLoader } from "./reusable/page-loader/PageLoader";
 import { appRoutes, type AppRoute } from "./routes/appRoutes";
 
