@@ -25,9 +25,9 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<PageLoader className="min-h-svh" />}>
         <Routes>
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Login />} />
           <Route element={<DashboardLayout />}>
-            <Route index element={<Navigate to="/overview" replace />} />
+            {/* <Route index element={<Navigate to="/overview" replace />} /> */}
             {appRoutes.map((route) =>
               route.routePath === "" ? (
                 <Route

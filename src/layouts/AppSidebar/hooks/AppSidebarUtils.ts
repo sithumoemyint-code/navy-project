@@ -21,7 +21,7 @@ const useSidebarLogout = () => {
 
   function handleLogout() {
     if (isMobile) setOpenMobile(false);
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
   }
 
   return { handleLogout };

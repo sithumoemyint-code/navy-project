@@ -11,6 +11,7 @@ import { sidebarNavItem, useSidebarLogout } from "../hooks/AppSidebarUtils";
 import { SidebarNavItem } from "../components/SidebarNavItems";
 import { Button } from "@/reusable";
 import { HiOutlineLogout, HiOutlineUserCircle } from "react-icons/hi";
+import { Typography } from "@/reusable";
 
 export function AppSidebar() {
   const { handleLogout } = useSidebarLogout();
@@ -43,12 +44,16 @@ export function AppSidebar() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex size-12 shrink-0 items-center justify-center rounded-full text-blue-500">
-              <HiOutlineUserCircle className="size-11" />
+              <HiOutlineUserCircle className="size-9" />
             </div>
 
             <div className="flex min-w-0 flex-col">
-              <span className="text-lg font-semibold text-white">Admin</span>
-              <span className="text-base text-gray-200">VMY 017788</span>
+              <Typography size={18} weight={600} color="#ffffff">
+                Admin
+              </Typography>
+              <Typography size={16} color="#e5e7eb">
+                VMY 017788
+              </Typography>
             </div>
           </div>
 
