@@ -141,7 +141,7 @@ export function DataTable<T>({
               <select
                 className="h-8 rounded-md border border-border bg-background px-2 text-sm text-foreground outline-none"
                 value={pageSize}
-                onChange={(event) => onPageSizeChange(Number(event.target.value))}
+                onChange={(event) => onPageSizeChange && onPageSizeChange(Number(event.target.value))}
                 aria-label="Rows per page"
               >
                 {[5, 10, 20].map((size) => (
