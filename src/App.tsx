@@ -27,7 +27,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Login />} />
           <Route element={<DashboardLayout />}>
-            {/* <Route index element={<Navigate to="/overview" replace />} /> */}
             {appRoutes.map((route) =>
               route.routePath === "" ? (
                 <Route
