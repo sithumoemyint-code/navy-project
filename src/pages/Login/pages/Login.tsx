@@ -9,7 +9,7 @@ export function Login() {
   const { control, handleSubmit } = useLoginForm();
 
   const onSubmit = (data: any) => {
-    // console.log("Login Form Data:", data);
+    console.log("Login Form Data:", data);
   };
   return (
     <main className="relative flex min-h-svh w-full items-center justify-center overflow-x-hidden font-poppins">
