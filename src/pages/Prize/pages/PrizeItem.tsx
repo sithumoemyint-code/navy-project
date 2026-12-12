@@ -5,8 +5,9 @@ import { Button, Typography } from "@/reusable";
 import { IoIosAdd } from "react-icons/io";
 import { prizeItemUtils } from "../hooks/prizeItemUtils";
 
-export function PrizeItem() {
-  const { tab, setTab } = prizeItemUtils()
+export function PrizeItem() {  
+  const { tab, setTab, navigate } = prizeItemUtils()
+  
   return (
     <>
       <Tabs value={tab} onValueChange={setTab} defaultValue="vip" />
@@ -16,7 +17,7 @@ export function PrizeItem() {
             Prize Items
           </Typography>
           <div>
-            <Button type="button" className="bg-[#446FE1] hover:bg-[#446FE1]/80" >
+            <Button type="button" className="bg-[#446FE1] hover:bg-[#446FE1]/80"  onClick={() => navigate("/prize/new")}>
               <IoIosAdd size={28} color="#fff" />
               Add New Prize
             </Button> 
