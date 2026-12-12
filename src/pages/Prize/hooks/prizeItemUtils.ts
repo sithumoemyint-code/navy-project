@@ -1,8 +1,10 @@
 import { useState } from "react";
 import type { VipRecord } from "../types/vipTable";
 import { getVipData, getVipRecords } from "../data/vipData";
+import { useNavigate } from "react-router-dom";
 
 export function prizeItemUtils() {
+  const navigate = useNavigate();
   const [tab, setTab] = useState("vip"); 
   const [records, setRecords] = useState<VipRecord[]>(getVipRecords())
   const [page, setPage] = useState(1)
@@ -32,6 +34,7 @@ export function prizeItemUtils() {
     pageSize,
     setPage, 
     tab,
-    setTab
+    setTab,
+    navigate
   }
 }

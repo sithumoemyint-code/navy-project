@@ -11,9 +11,9 @@ export function DashboardLayout() {
     <TooltipProvider>
       <SidebarProvider defaultOpen>
         <AppSidebar />
-        <SidebarInset className="]">
+        <SidebarInset>
           <AppTopbar />
-          <main className="min-w-0 flex-1 overflow-auto p-4">
+          <main className="min-w-0 flex-1 overflow-auto p-4 w-full">
             <Suspense fallback={<PageLoader className="h-full" />}>
               <Outlet />
             </Suspense>

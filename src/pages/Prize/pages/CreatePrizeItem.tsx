@@ -1,5 +1,10 @@
+import { Button } from "@/reusable";
+
 export function CreatePrizeItem() {
   return (
-    "Create Prize Items "
+    <div className="flex flex-1">
+      <Button variant="ghost">Ghost</Button> 
+      
+    </div>
   )
 }
