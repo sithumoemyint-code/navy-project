@@ -1,37 +1,42 @@
-import { useState } from 'react'
-import { HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi'
-import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form'
-import { Input as UiInput } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { cn } from '@/lib/utils'
-import { Button } from '../button/Button'
-import { Typography } from '../typography/Typography'
+import { useState } from "react";
+import { HiOutlineEye, HiOutlineEyeOff } from "react-icons/hi";
+import {
+  Controller,
+  type Control,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
+import { Input as UiInput } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Button } from "../button/Button";
+import { Typography } from "../typography/Typography";
 
 type InputProps<T extends FieldValues> = {
   /** `react-hook-form` control from `useForm()`. */
-  control: Control<T>
+  control: Control<T>;
   /** Field name registered in the form schema. */
-  name: FieldPath<T>
+  name: FieldPath<T>;
   /** Visible label above the input. */
-  label: string
+  label: string;
+  required?: boolean;
   /**
    * Native input type.
    * When `"password"`, a show/hide toggle is rendered automatically.
    */
-  type?: 'text' | 'password' | 'email' | 'number' | 'search' | 'tel' | 'url'
+  type?: "text" | "password" | "email" | "number" | "search" | "tel" | "url";
   /** Optional DOM id. Defaults to the field `name`. */
-  id?: string
-  placeholder?: string
-  autoComplete?: string
+  id?: string;
+  placeholder?: string;
+  autoComplete?: string;
   /** Extra classes for the outer field wrapper. */
-  className?: string
+  className?: string;
   /** Extra classes for the native input element. */
-  inputClassName?: string
+  inputClassName?: string;
   /** Max characters allowed. Also sets the native `maxLength`. */
-  maxLength?: number
+  maxLength?: number;
   /** Show live character count under the input. Defaults to true when `maxLength` is set. */
-  showCount?: boolean
-}
+  showCount?: boolean;
+};
 
 /**
  * Form field wired to `react-hook-form` with label and validation message.
@@ -75,7 +80,7 @@ export function Input<T extends FieldValues>({
   control,
   name,
   label,
-  type = 'text',
+  type = "text",
   id,
   placeholder,
   autoComplete,
@@ -83,33 +88,50 @@ export function Input<T extends FieldValues>({
   inputClassName,
   maxLength,
   showCount,
+  required = false,
 }: InputProps<T>) {
-  const inputId = id ?? String(name)
-  const isPassword = type === 'password'
-  const [showPassword, setShowPassword] = useState(false)
-  const shouldShowCount = showCount ?? maxLength != null
+  const inputId = id ?? String(name);
+  const isPassword = type === "password";
+  const [showPassword, setShowPassword] = useState(false);
+  const shouldShowCount = showCount ?? maxLength != null;
 
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState }) => {
-        const value = String(field.value ?? '')
-        const count = value.length
+        const value = String(field.value ?? "");
+        const count = value.length;
 
         return (
-          <div className={cn('flex flex-col gap-1.5', className)}>
-            <Label htmlFor={inputId}>{label}</Label>
+          <div className={cn("flex flex-col gap-1.5", className)}>
+            <label htmlFor={inputId} className="flex items-center gap-1">
+              <Typography
+                fontFamily="inter"
+                weight={400}
+                size={13}
+                color="#4E4E4E"
+                className="text-[13px] italic leading-[13px] tracking-normal"
+              >
+                {label}
+              </Typography>
+
+              {required && (
+                <span className="text-[13px] leading-[13px] text-[#FF0000]">
+                  *
+                </span>
+              )}
+            </label>
             <div className="relative">
               <UiInput
                 {...field}
                 id={inputId}
-                type={isPassword && showPassword ? 'text' : type}
+                type={isPassword && showPassword ? "text" : type}
                 autoComplete={autoComplete}
                 placeholder={placeholder}
                 maxLength={maxLength}
                 aria-invalid={fieldState.invalid || undefined}
-                className={cn('h-10', isPassword && 'pr-10', inputClassName)}
+                className={cn("h-10", isPassword && "pr-10", inputClassName)}
               />
               {isPassword ? (
                 <Button
@@ -118,7 +140,7 @@ export function Input<T extends FieldValues>({
                   size="icon-sm"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute top-1/2 right-2.5 h-6 w-6 -translate-y-1/2 text-slate-400 hover:bg-transparent hover:text-slate-700"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
                     <HiOutlineEyeOff className="size-4" />
@@ -139,8 +161,10 @@ export function Input<T extends FieldValues>({
               {shouldShowCount ? (
                 <Typography
                   className={cn(
-                    'ml-auto text-xs text-muted-foreground',
-                    maxLength != null && count >= maxLength && 'text-destructive',
+                    "ml-auto text-xs text-muted-foreground",
+                    maxLength != null &&
+                      count >= maxLength &&
+                      "text-destructive",
                   )}
                 >
                   {maxLength != null ? `${count}/${maxLength}` : count}
@@ -148,8 +172,8 @@ export function Input<T extends FieldValues>({
               ) : null}
             </div>
           </div>
-        )
+        );
       }}
     />
-  )
+  );
 }
