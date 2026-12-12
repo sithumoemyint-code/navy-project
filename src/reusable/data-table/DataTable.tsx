@@ -97,8 +97,8 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="flex w-full min-w-0 flex-col gap-4">
+      <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
         <Table>
           <TableHeader>
             <TableRow>
